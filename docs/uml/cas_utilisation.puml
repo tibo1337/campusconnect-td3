@@ -1,0 +1,37 @@
+@startuml cas_utilisation
+title CampusConnect - Cas d'utilisation (fonctionnalités prévues)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Étudiant" as E
+actor "Organisateur" as O
+
+rectangle "CampusConnect" {
+  usecase "Créer un compte\n(CAM-55)" as UC_Compte
+  usecase "Se connecter\n(CAM-56)" as UC_Connexion
+  usecase "Consulter les événements\nà venir (CAM-54)" as UC_Liste
+  usecase "Rechercher par mot-clé\n(CAM-59)" as UC_Recherche
+  usecase "Filtrer par catégorie ou date\n(CAM-60, CAM-61)" as UC_Filtre
+  usecase "S'inscrire à un événement\n(CAM-57)" as UC_Inscription
+  usecase "Vérifier la double inscription\net les places" as UC_Verif
+  usecase "Annuler son inscription\n(CAM-62)" as UC_Annulation
+  usecase "Créer un événement\n(CAM-58)" as UC_Creation
+  usecase "Modifier un événement\n(CAM-63)" as UC_Modification
+  usecase "Consulter les inscrits\n(CAM-65)" as UC_Inscrits
+}
+
+E -- UC_Compte
+E -- UC_Connexion
+E -- UC_Liste
+E -- UC_Inscription
+E -- UC_Annulation
+
+UC_Connexion ---- O
+UC_Creation ---- O
+UC_Modification ---- O
+UC_Inscrits ---- O
+
+UC_Liste <.. UC_Recherche : <<extend>>
+UC_Liste <.. UC_Filtre : <<extend>>
+UC_Inscription ..> UC_Verif : <<include>>
+@enduml
