@@ -1,0 +1,60 @@
+@startuml classes
+title CampusConnect - Diagramme de classes (conception envisagée)
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class Utilisateur {
+  - nom : String
+  - email : String
+  - motDePasseHache : String
+  + seConnecter()
+  + seDeconnecter()
+}
+
+class Etudiant {
+  + sInscrire(evenement : Evenement) : Inscription
+  + annulerInscription(inscription : Inscription)
+  + consulterMesInscriptions() : List<Inscription>
+}
+
+class Organisateur {
+  - nomAssociation : String
+  + creerEvenement() : Evenement
+  + modifierEvenement(evenement : Evenement)
+  + consulterInscrits(evenement : Evenement) : List<Inscription>
+}
+
+class Evenement {
+  - titre : String
+  - dateHeureDebut : DateTime
+  - lieu : String
+  - description : String
+  - important : Boolean
+  - categorie : String
+  - capaciteMax : Integer
+  + estAVenir() : Boolean
+  + estComplet() : Boolean
+}
+
+class Inscription {
+  - dateInscription : DateTime
+}
+
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Organisateur
+
+Etudiant "1" -- "0..*" Inscription : effectue >
+Evenement "1" -- "0..*" Inscription : reçoit >
+Organisateur "1" -- "0..*" Evenement : publie >
+
+note bottom of Inscription
+  Une seule inscription par couple
+  étudiant + événement (CAM-57)
+end note
+
+note right of Evenement
+  categorie et capaciteMax :
+  à confirmer avec le Product Owner
+  (non demandés dans CAM-58)
+end note
+@enduml

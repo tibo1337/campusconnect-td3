@@ -1,0 +1,37 @@
+@startuml sequence_inscription
+title CampusConnect - S'inscrire à un événement (CAM-57, scénario prévu)
+
+actor "Étudiant" as E
+participant "Interface web" as UI
+participant "Serveur applicatif" as S
+database "Base de données" as DB
+
+E -> UI : clique sur « S'inscrire »
+UI -> S : demande d'inscription (événement)
+S -> S : vérifie la session et la protection CSRF
+
+alt session absente ou demande non valide
+  S --> UI : demande refusée
+  UI --> E : informe que l'inscription est refusée
+else étudiant connecté
+  S -> DB : ouvre une transaction
+  S -> DB : cherche une inscription existante\net le nombre de places restantes
+  DB --> S : résultat
+
+  alt déjà inscrit
+    S -> DB : annule la transaction
+    S --> UI : refus (déjà inscrit)
+    UI --> E : affiche « Vous êtes déjà inscrit »
+  else événement complet
+    S -> DB : annule la transaction
+    S --> UI : refus (complet)
+    UI --> E : affiche « L'événement est complet »
+  else place disponible
+    S -> DB : enregistre l'inscription
+    S -> DB : valide la transaction
+    DB --> S : inscription enregistrée
+    S --> UI : inscription confirmée
+    UI --> E : affiche la confirmation\net met à jour « Mes inscriptions »
+  end
+end
+@enduml
