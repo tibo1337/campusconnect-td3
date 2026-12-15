@@ -39,6 +39,22 @@ L'accès à Jira et à Confluence est réservé aux personnes autorisées.
   - Séquence : s'inscrire à un événement : [source](docs/uml/sequence_inscription.puml), [image](docs/uml/sequence_inscription.png)
 - Notes du Sprint 1 : [SPRINT_NOTES.md](https://github.com/tibo1337/campusconnect-td3/blob/docs/CAM-55-sprint-notes/SPRINT_NOTES.md) (branche `docs/CAM-55-sprint-notes`)
 
+## Diagrammes UML
+
+Conception envisagée, à valider avec le Product Owner.
+
+### Cas d'utilisation
+
+![Diagramme de cas d'utilisation](docs/uml/cas_utilisation.png)
+
+### Classes
+
+![Diagramme de classes](docs/uml/classes.png)
+
+### Séquence : s'inscrire à un événement
+
+![Diagramme de séquence de l'inscription](docs/uml/sequence_inscription.png)
+
 ## Contribuer
 
 1. Partir d'un ticket Jira existant.
